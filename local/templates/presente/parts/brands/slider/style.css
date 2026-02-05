@@ -1,0 +1,157 @@
+/**
+ * Бренды - слайдер с логотипами (BEM)
+ * Карточки с тенью и скруглением
+ */
+
+/* ==========================================================================
+   BRANDS SLIDER
+   ========================================================================== */
+
+.brands-slider {
+    margin: 24px 0;
+}
+
+.brands-slider__wrapper {
+    position: relative;
+    overflow: visible;
+}
+
+.brands-slider__container {
+    overflow: hidden;
+}
+
+.brands-slider__container .swiper-slide {
+    height: auto;
+    width: auto !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Карточка бренда */
+.brands-slider__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 100px;
+    height: 69px;
+    padding: 0 24px;
+    text-decoration: none;
+    color: var(--text-main, #1f2937);
+    background: #fff !important;
+    border-radius: 16px !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1) !important;
+    border: 1px solid #E5E7EB !important;
+    transition: box-shadow 0.2s;
+}
+
+.brands-slider__item:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* SVG логотипы */
+.brands-slider__item svg {
+    display: block;
+    height: 28px;
+    width: auto;
+    flex-shrink: 0;
+    background: transparent;
+}
+
+/* Стрелки навигации - выходят за края на 50% */
+.brands-slider__arrow.slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.brands-slider__arrow--prev {
+    left: -20px; /* 50% ширины стрелки (40px / 2) */
+}
+
+.brands-slider__arrow--next {
+    right: -20px; /* 50% ширины стрелки (40px / 2) */
+}
+
+/* Показываем стрелки при наведении на блок */
+.brands-slider__wrapper:hover .brands-slider__arrow.slider-arrow {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* ==========================================================================
+   ADAPTIVE
+   ========================================================================== */
+
+@media (max-width: 992px) {
+    .brands-slider__arrow--prev {
+        left: -18px;
+    }
+
+    .brands-slider__arrow--next {
+        right: -18px;
+    }
+}
+
+@media (max-width: 768px) {
+    .brands-slider {
+        margin: 16px 0;
+    }
+
+    .brands-slider__item {
+        height: 56px;
+        padding: 0 16px;
+        min-width: 80px;
+    }
+
+    .brands-slider__item svg {
+        height: 22px;
+    }
+
+    /* Стрелки скрыты на мобильных */
+    .brands-slider__arrow {
+        display: none;
+    }
+}
+
+
+/* ==========================================================================
+   DARK THEME
+   ========================================================================== */
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) .brands-slider__item {
+        background: var(--bg-light) !important;
+        color: var(--text-main) !important;
+        border-color: var(--border-color) !important;
+        box-shadow: none !important;
+    }
+
+    html:not([data-theme="light"]) .brands-slider__item:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+    }
+
+    html:not([data-theme="light"]) .brands-slider__item svg {
+        color: var(--text-main);
+    }
+}
+
+[data-theme="dark"] .brands-slider__item {
+    background: var(--bg-light) !important;
+    color: var(--text-main) !important;
+    border-color: var(--border-color) !important;
+    box-shadow: none !important;
+}
+
+[data-theme="dark"] .brands-slider__item:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+}
+
+[data-theme="dark"] .brands-slider__item svg {
+    color: var(--text-main);
+}

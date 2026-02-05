@@ -1,0 +1,143 @@
+/**
+ * Новости слайдер с табами (BEM)
+ */
+
+/* ==========================================================================
+   NEWS SLIDER
+   ========================================================================== */
+
+.news-slider {
+    margin: 32px 0;
+}
+
+/* Табы */
+.news-slider__tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.news-slider__tab {
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: 1px solid var(--border-color, #e5e7eb);
+    background: var(--bg-body, #fff);
+    color: var(--text-main, #1f2937);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.news-slider__tab:hover {
+    border-color: var(--primary-blue, #1c2b54);
+}
+
+.news-slider__tab--active {
+    background: var(--primary-blue, #1c2b54);
+    border-color: var(--primary-blue, #1c2b54);
+    color: #fff;
+}
+
+/* Обёртка слайдера */
+.news-slider__wrapper {
+    position: relative;
+}
+
+.news-slider__container {
+    overflow: hidden;
+}
+
+.news-slider__container .swiper-slide {
+    height: auto;
+}
+
+/* Позиционирование стрелок - снаружи как у products-slider */
+.news-slider__arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s, visibility 0.2s;
+}
+
+.news-slider__wrapper:hover .news-slider__arrow {
+    opacity: 1;
+    visibility: visible;
+}
+
+.news-slider__wrapper:hover .news-slider__arrow.swiper-button-disabled {
+    opacity: 0.35;
+}
+
+.news-slider__arrow--prev {
+    left: -20px;
+}
+
+.news-slider__arrow--next {
+    right: -20px;
+}
+
+/* Стили карточки новости - в parts/cards/news/style.css */
+
+.news-slider__container .news-card {
+    height: 100%;
+}
+
+/* ==========================================================================
+   ADAPTIVE
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    .news-slider__tabs {
+        gap: 6px;
+    }
+
+    .news-slider__tab {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+
+    .news-slider__arrow {
+        display: none;
+    }
+}
+
+/* ==========================================================================
+   DARK THEME
+   ========================================================================== */
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) .news-slider__tab {
+        background: var(--bg-light);
+        border-color: var(--border-color);
+        color: var(--text-main);
+    }
+    html:not([data-theme="light"]) .news-slider__tab:hover {
+        border-color: var(--text-muted);
+    }
+    html:not([data-theme="light"]) .news-slider__tab--active {
+        background: var(--primary-blue);
+        border-color: var(--primary-blue);
+        color: #fff;
+    }
+}
+
+[data-theme="dark"] .news-slider__tab {
+    background: var(--bg-light);
+    border-color: var(--border-color);
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .news-slider__tab:hover {
+    border-color: var(--text-muted);
+}
+
+[data-theme="dark"] .news-slider__tab--active {
+    background: var(--primary-blue);
+    border-color: var(--primary-blue);
+    color: #fff;
+}

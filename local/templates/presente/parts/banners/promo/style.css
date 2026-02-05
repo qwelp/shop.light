@@ -1,0 +1,278 @@
+/**
+ * Hero баннер + Топ предложение (BEM)
+ */
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+
+.hero {
+    margin-top: 24px;
+}
+
+.hero__grid {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 20px;
+}
+
+/* ==========================================================================
+   HERO SLIDER
+   ========================================================================== */
+
+.hero-slider {
+    position: relative;
+    background-color: var(--bg-light, #f4f4f6);
+    border-radius: 20px;
+    overflow: hidden;
+    height: 400px;
+}
+
+.hero-slider__container {
+    width: 100%;
+    height: 100%;
+}
+
+.hero-slider__container .swiper-wrapper {
+    height: 100%;
+}
+
+.hero-slider__slide,
+.hero-slider__container .swiper-slide {
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 0 80px;
+    box-sizing: border-box;
+}
+
+.hero-slider__info {
+    max-width: 420px;
+    z-index: 2;
+}
+
+.hero-slider__label {
+    color: #f5a623;
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.hero-slider__title {
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 0 0 25px 0;
+    color: var(--text-main, #1d2a44);
+}
+
+/* Кнопка hero-slider - использует общие стили из ui-components.css (.btn .btn--primary) */
+
+.hero-slider__img {
+    max-height: 320px;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.08));
+}
+
+/* Стрелки навигации - используют общие стили из ui-components.css (.slider-arrow)
+   Специфичные стили для hero-slider */
+
+/* Индикаторы (dots) */
+.hero-slider .hero-slider__dots,
+.hero-slider .swiper-pagination.hero-slider__dots {
+    position: absolute !important;
+    bottom: 25px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    display: flex !important;
+    gap: 10px;
+    z-index: 10;
+    width: auto !important;
+    top: auto !important;
+}
+
+.hero-slider__dot,
+.hero-slider .swiper-pagination-bullet.hero-slider__dot {
+    width: 10px !important;
+    height: 10px !important;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.1) !important;
+    cursor: pointer;
+    transition: 0.3s;
+    opacity: 1 !important;
+    margin: 0 !important;
+}
+
+.hero-slider__dot--active,
+.hero-slider .swiper-pagination-bullet.hero-slider__dot--active {
+    background: var(--text-main, #1d2a44) !important;
+    width: 30px !important;
+    border-radius: 10px;
+}
+
+/* ==========================================================================
+   DEAL WIDGET
+   ========================================================================== */
+
+.deal-widget {
+    background: var(--bg-light, #f8f8f9);
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border-color, #eee);
+    height: 400px;
+    box-sizing: border-box;
+}
+
+.deal-widget__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.deal-widget__title {
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--text-main, #2c2c2c);
+}
+
+.deal-widget__timer {
+    background: #000;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.deal-widget__content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.deal-widget__image {
+    width: 140px;
+    height: 140px;
+    background: var(--bg-body, #fff);
+    border-radius: 50%;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.deal-widget__image img {
+    max-width: 90px;
+    object-fit: contain;
+}
+
+.deal-widget__info {
+    text-align: center;
+}
+
+.deal-widget__discount {
+    color: var(--accent-red, #e32636);
+    font-weight: 800;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.deal-widget__price {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text-main, #2c2c2c);
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 10px;
+}
+
+.deal-widget__price--old {
+    font-size: 14px;
+    color: var(--text-muted, #7e7e7e);
+    text-decoration: line-through;
+    font-weight: 400;
+}
+
+.deal-widget__name {
+    font-size: 13px;
+    color: var(--text-main, #2c2c2c);
+    margin: 8px 0 15px;
+    line-height: 1.4;
+}
+
+/* Кнопка deal-widget - использует общие стили из ui-components.css (.btn .btn--primary .btn--full-width) */
+.deal-widget__btn {
+    margin-top: auto;
+}
+
+/* ==========================================================================
+   ADAPTIVE
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+    .hero__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .deal-widget {
+        height: auto;
+        max-width: 100%;
+    }
+
+    .hero-slider {
+        height: 350px;
+    }
+}
+
+@media (max-width: 640px) {
+    .hero-slider__slide {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 20px;
+        justify-content: center;
+    }
+
+    .hero-slider__info {
+        max-width: 100%;
+        order: 2;
+    }
+
+    .hero-slider__img {
+        max-height: 150px;
+        order: 1;
+        margin-bottom: 20px;
+    }
+
+    .hero-slider__title {
+        font-size: 28px;
+    }
+
+    .hero-slider {
+        height: 400px;
+    }
+
+    /* Стрелки hero-slider на мобильных - адаптация позиционирования */
+    .hero-slider__arrow.slider-arrow--prev {
+        left: 10px;
+    }
+
+    .hero-slider__arrow.slider-arrow--next {
+        right: 10px;
+    }
+
+    .hero-slider .slider-arrow--lg {
+        width: 36px;
+        height: 36px;
+    }
+}

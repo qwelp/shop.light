@@ -1,0 +1,168 @@
+/* ===========================================
+   Bundles Slider (Выгодно в комплекте)
+   BEM: bundles-slider
+   =========================================== */
+
+/* Блок */
+.bundles-slider {
+    position: relative;
+}
+
+.bundles-slider__wrapper {
+    position: relative;
+}
+
+.bundles-slider__container {
+    overflow: hidden;
+}
+
+/* Swiper slide */
+.bundles-slider .swiper-slide {
+    height: auto;
+}
+
+/* Стрелки навигации - появляются при наведении */
+.bundles-slider__arrow {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.bundles-slider:hover .bundles-slider__arrow {
+    opacity: 1;
+    visibility: visible;
+}
+
+.bundles-slider__arrow.swiper-button-disabled {
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+
+/* Карточка товара */
+.bundles-slider__card {
+    background: var(--bg-body, #fff);
+    border-radius: 16px;
+    border: 1px solid var(--border-color, #e5e5e5);
+    height: 190px;
+    padding: 20px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    text-decoration: none;
+    color: inherit;
+}
+
+.bundles-slider__card:hover {
+
+}
+
+/* Контент карточки (левая часть) */
+.bundles-slider__content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 65%;
+    z-index: 2;
+}
+
+/* Бейдж */
+.bundles-slider__badge {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-main, #222);
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+}
+
+/* Название товара */
+.bundles-slider__title {
+    font-size: 13px;
+    line-height: 1.35;
+    color: var(--text-muted, #555);
+    margin-bottom: auto;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Блок с ценой */
+.bundles-slider__price-row {
+    margin-top: 10px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.bundles-slider__price {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-text, var(--text-main, #1F2937));
+    line-height: 1;
+}
+
+.bundles-slider__price--old {
+    font-size: 14px;
+    font-weight: 400;
+    color: #9CA3AF;
+    text-decoration: line-through;
+}
+
+/* Кнопка "Подробнее" */
+.bundles-slider__btn {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 1px solid var(--border-color, #e0e0e0);
+    border-radius: 8px;
+    color: var(--text-main, #333);
+    text-decoration: none;
+    font-size: 13px;
+    background: var(--bg-body, #fff);
+    width: fit-content;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.bundles-slider__card:hover .bundles-slider__btn {
+
+}
+
+/* Изображение товара */
+.bundles-slider__image {
+    position: absolute;
+    bottom: 5px;
+    right: 10px;
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+}
+
+.bundles-slider__image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* Адаптив для мобильных */
+@media (max-width: 768px) {
+    .bundles-slider__arrow {
+        display: none;
+    }
+
+    .bundles-slider__card {
+        height: 170px;
+        padding: 16px;
+    }
+
+    .bundles-slider__image {
+        bottom: 0;
+        right: 0;
+        width: 80px;
+        height: 80px;
+    }
+}

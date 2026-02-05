@@ -1,0 +1,227 @@
+/**
+ * UI Components - Переиспользуемые стили
+ * Общие стили для кнопок, стрелок слайдеров и других UI элементов
+ */
+
+/* ==========================================================================
+   SLIDER ARROWS (Стрелки навигации слайдеров)
+   ==========================================================================
+   Использование:
+   <button class="slider-arrow slider-arrow--prev" aria-label="Назад">...</button>
+   <button class="slider-arrow slider-arrow--next" aria-label="Вперёд">...</button>
+
+   Модификаторы размеров:
+   - slider-arrow--sm (36px)
+   - slider-arrow--md (40px) - по умолчанию
+   - slider-arrow--lg (48px)
+
+   Модификаторы позиционирования:
+   - slider-arrow--inside (внутри контейнера, left/right: 20px)
+   - slider-arrow--outside (снаружи контейнера, left: -20px / right: -20px)
+   ========================================================================== */
+
+.slider-arrow {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--bg-body, #fff);
+    border: 1px solid var(--border-color, #E5E7EB);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    color: var(--text-main, #1F2937);
+    transition: all 0.2s ease;
+}
+
+.slider-arrow:hover {
+    background: var(--bg-light, #f3f4f6);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform: translateY(-50%) scale(1.05);
+}
+
+.slider-arrow:disabled,
+.slider-arrow.swiper-button-disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: translateY(-50%);
+}
+
+.slider-arrow:disabled:hover,
+.slider-arrow.swiper-button-disabled:hover {
+    background: var(--bg-body, #fff);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transform: translateY(-50%);
+}
+
+/* Позиционирование: внутри (по умолчанию) */
+.slider-arrow--prev {
+    left: 20px;
+}
+
+.slider-arrow--next {
+    right: 20px;
+}
+
+/* Позиционирование: снаружи */
+.slider-arrow--outside.slider-arrow--prev {
+    left: -20px;
+}
+
+.slider-arrow--outside.slider-arrow--next {
+    right: -20px;
+}
+
+/* Размер: маленький */
+.slider-arrow--sm {
+    width: 36px;
+    height: 36px;
+}
+
+/* Размер: большой */
+.slider-arrow--lg {
+    width: 48px;
+    height: 48px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.slider-arrow--lg:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Стиль без границы (для hero-slider) */
+.slider-arrow--borderless {
+    border: none;
+    opacity: 0.8;
+}
+
+.slider-arrow--borderless:hover {
+    opacity: 1;
+}
+
+/* ==========================================================================
+   BUTTONS (Кнопки)
+   ==========================================================================
+   Использование:
+   <a href="#" class="btn btn--primary">Текст кнопки</a>
+   <button class="btn btn--primary">Текст кнопки</button>
+
+   Варианты:
+   - btn--primary (основная синяя)
+   - btn--secondary (вторичная)
+   - btn--accent (акцентная красная)
+
+   Модификаторы:
+   - btn--full-width (на всю ширину)
+   - btn--sm (маленькая)
+   - btn--lg (большая)
+   ========================================================================== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Primary (основная) */
+.btn--primary {
+    background-color: var(--primary-blue, #1C2B54);
+    color: #fff;
+}
+
+.btn--primary:hover {
+    background-color: var(--primary-blue-hover, #26386b);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(28, 43, 84, 0.2);
+}
+
+/* Secondary (вторичная) */
+.btn--secondary {
+    background-color: var(--bg-light, #F3F4F6);
+    color: var(--text-main, #1F2937);
+    border: 1px solid var(--border-color, #E5E7EB);
+}
+
+.btn--secondary:hover {
+    background-color: var(--border-color, #E5E7EB);
+    transform: translateY(-1px);
+}
+
+/* Accent (акцентная) */
+.btn--accent {
+    background-color: var(--accent-red, #DC2626);
+    color: #fff;
+}
+
+.btn--accent:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(220, 38, 38, 0.2);
+}
+
+/* На всю ширину */
+.btn--full-width {
+    width: 100%;
+}
+
+/* Маленький размер */
+.btn--sm {
+    padding: 10px 20px;
+    font-size: 13px;
+    border-radius: 8px;
+}
+
+/* Большой размер */
+.btn--lg {
+    padding: 16px 35px;
+    font-size: 16px;
+}
+
+/* Disabled состояние */
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn:disabled:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+/* ==========================================================================
+   ADAPTIVE
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    /* Скрываем стрелки на мобильных */
+    .slider-arrow {
+        display: none;
+    }
+
+    /* Показываем стрелки если нужно */
+    .slider-arrow--show-mobile {
+        display: flex;
+    }
+
+    .slider-arrow--show-mobile.slider-arrow--sm {
+        width: 32px;
+        height: 32px;
+    }
+}

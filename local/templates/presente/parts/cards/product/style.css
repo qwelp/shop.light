@@ -1,0 +1,291 @@
+/**
+ * Карточка товара (BEM)
+ */
+
+/* ==========================================================================
+   PRODUCT CARD
+   ========================================================================== */
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-body, #fff);
+    border-radius: 12px;
+    position: relative;
+    transition: transform 0.2s;
+}
+
+.product-card:hover {
+
+}
+
+/* Картинка */
+.product-card__image-wrapper {
+    position: relative !important;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background-color: var(--bg-light, #f3f4f6);
+    border-radius: 8px;
+    overflow: hidden !important;
+    margin-bottom: 12px;
+}
+
+.product-card__image-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.product-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.product-card__image-wrapper:hover .product-card__image {
+    transform: scale(1.05);
+}
+
+/* Бейджи */
+.product-card__badge {
+    position: absolute !important;
+    top: 10px !important;
+    left: 10px !important;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    z-index: 2;
+}
+
+.product-card__badge--sale {
+    background: var(--accent-red, #DC2626);
+    color: #fff;
+}
+
+.product-card__badge--new {
+    background: var(--bg-body, #fff);
+    color: var(--text-main, #1F2937);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.product-card__badge--hit {
+    background: var(--accent-green, #22C55E);
+    color: #fff;
+}
+
+/* Иконка избранного */
+.product-card__favorite {
+    position: absolute !important;
+    top: 10px !important;
+    right: 10px !important;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s;
+    z-index: 3;
+}
+
+.product-card__image-wrapper:hover .product-card__favorite {
+    opacity: 1;
+}
+
+.product-card__favorite svg {
+    color: var(--text-muted, #9CA3AF);
+    transition: color 0.2s;
+}
+
+.product-card__favorite:hover svg {
+    color: var(--accent-red, #EF4444);
+}
+
+.product-card__favorite--active svg {
+    fill: var(--accent-red, #EF4444);
+    color: var(--accent-red, #EF4444);
+}
+
+/* Информация о товаре */
+.product-card__info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.product-card__price {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.product-card__price-current {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.product-card__price-old {
+    font-size: 14px;
+    text-decoration: line-through;
+    color: #9CA3AF;
+    font-weight: 400;
+}
+
+.product-card__brand {
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #9CA3AF;
+    margin-top: 2px;
+}
+
+.product-card__name {
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--color-text);
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    height: 40px;
+}
+
+.product-card__name-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.product-card__name-link:hover {
+    text-decoration: underline;
+}
+
+.product-card__rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    margin-top: 4px;
+    color: var(--text-muted, #9CA3AF);
+}
+
+.product-card__star {
+    color: #FBBF24;
+}
+
+.product-card__star--empty {
+    color: #E5E7EB;
+}
+
+.product-card__rating-value {
+    font-weight: 600;
+    color: #FBBF24;
+}
+
+.product-card__rating-count {
+    color: var(--text-muted, #9CA3AF);
+}
+
+.product-card__rating-count--empty {
+    margin-left: 0;
+}
+
+/* ==========================================================================
+   МОДИФИКАТОРЫ РАЗМЕРОВ
+   ========================================================================== */
+
+/* Маленькая карточка */
+.product-card--small .product-card__price-current {
+    font-size: 16px;
+}
+
+.product-card--small .product-card__name {
+    font-size: 13px;
+    height: 36px;
+}
+
+/* Большая карточка */
+.product-card--large .product-card__price-current {
+    font-size: 22px;
+}
+
+.product-card--large .product-card__name {
+    font-size: 16px;
+    height: 48px;
+}
+
+/* ==========================================================================
+   АДАПТИВ
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    .product-card__favorite {
+        opacity: 1;
+        width: 28px;
+        height: 28px;
+        background: rgba(255, 255, 255, 0.9);
+    }
+
+    .product-card__price-current {
+        font-size: 16px;
+    }
+
+    .product-card__name {
+        font-size: 13px;
+        height: 36px;
+    }
+}
+
+/* ==========================================================================
+   DARK THEME
+   ========================================================================== */
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) .product-card {
+        background: transparent;
+    }
+    html:not([data-theme="light"]) .product-card__image-wrapper {
+        background-color: var(--bg-body);
+    }
+    html:not([data-theme="light"]) .product-card__badge--new {
+        background: var(--bg-light);
+        color: var(--text-main);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    html:not([data-theme="light"]) .product-card__favorite {
+        background: rgba(31, 41, 55, 0.8);
+    }
+    html:not([data-theme="light"]) .product-card__favorite svg {
+        color: var(--text-muted);
+    }
+}
+
+[data-theme="dark"] .product-card {
+    background: transparent;
+}
+
+[data-theme="dark"] .product-card__image-wrapper {
+    background-color: var(--bg-body);
+}
+
+[data-theme="dark"] .product-card__badge--new {
+    background: var(--bg-light);
+    color: var(--text-main);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .product-card__favorite {
+    background: rgba(31, 41, 55, 0.8);
+}
+
+[data-theme="dark"] .product-card__favorite svg {
+    color: var(--text-muted);
+}

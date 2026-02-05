@@ -1,0 +1,146 @@
+/**
+ * Популярные товары - слайдер с табами (BEM)
+ */
+
+/* ==========================================================================
+   PRODUCTS SLIDER
+   ========================================================================== */
+
+.products-slider {
+    margin: 32px 0;
+}
+
+/* Табы */
+.products-slider__tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.products-slider__tab {
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: 1px solid var(--border-color, #e5e7eb);
+    background: var(--bg-body, #fff);
+    color: var(--text-main, #1f2937);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.products-slider__tab:hover {
+    border-color: var(--primary-blue, #1c2b54);
+}
+
+.products-slider__tab--active {
+    background: var(--primary-blue, #1c2b54);
+    border-color: var(--primary-blue, #1c2b54);
+    color: #fff;
+}
+
+.products-slider__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.products-slider__title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-main, #1F2937);
+    margin: 0;
+}
+
+.products-slider__wrapper {
+    position: relative;
+}
+
+.products-slider__container {
+    overflow: hidden;
+}
+
+.products-slider__container .swiper-slide {
+    height: auto;
+}
+
+.products-slider__container .product-card {
+    height: 100%;
+}
+
+/* Стрелки навигации - используют общие стили из ui-components.css (.slider-arrow)
+   Специфичные стили для products-slider */
+
+.products-slider__arrow {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s, visibility 0.2s;
+}
+
+.products-slider__wrapper:hover .products-slider__arrow {
+    opacity: 1;
+    visibility: visible;
+}
+
+.products-slider__wrapper:hover .products-slider__arrow.swiper-button-disabled {
+    opacity: 0.35;
+}
+
+/* ==========================================================================
+   ADAPTIVE
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    /* Стрелки скрываются через общий класс .slider-arrow в ui-components.css */
+
+    .products-slider__tabs {
+        gap: 6px;
+    }
+
+    .products-slider__tab {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+
+    .products-slider__title {
+        font-size: 20px;
+    }
+}
+
+/* ==========================================================================
+   DARK THEME
+   ========================================================================== */
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) .products-slider__tab {
+        background: var(--bg-light);
+        border-color: var(--border-color);
+        color: var(--text-main);
+    }
+    html:not([data-theme="light"]) .products-slider__tab:hover {
+        border-color: var(--text-muted);
+    }
+    html:not([data-theme="light"]) .products-slider__tab--active {
+        background: var(--primary-blue);
+        border-color: var(--primary-blue);
+        color: #fff;
+    }
+}
+
+[data-theme="dark"] .products-slider__tab {
+    background: var(--bg-light);
+    border-color: var(--border-color);
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .products-slider__tab:hover {
+    border-color: var(--text-muted);
+}
+
+[data-theme="dark"] .products-slider__tab--active {
+    background: var(--primary-blue);
+    border-color: var(--primary-blue);
+    color: #fff;
+}

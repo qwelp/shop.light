@@ -1,0 +1,65 @@
+/**
+ * Карточка новости (BEM)
+ */
+
+/* ==========================================================================
+   NEWS CARD
+   ========================================================================== */
+
+.news-card {
+    display: block;
+    height: 100%;
+}
+
+.news-card__link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.news-card__image-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    background-color: var(--bg-light, #f3f4f6);
+}
+
+.news-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.news-card__link:hover .news-card__image {
+    transform: scale(1.05);
+}
+
+.news-card__title {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--text-main, #1f2937);
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.news-card__link:hover .news-card__title {
+    color: var(--primary-blue, #1c2b54);
+}
+
+/* ==========================================================================
+   ADAPTIVE
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    .news-card__title {
+        font-size: 13px;
+    }
+}

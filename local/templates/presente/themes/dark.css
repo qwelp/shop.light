@@ -1,0 +1,359 @@
+/**
+ * Тёмная тема
+ * Подключается автоматически через prefers-color-scheme
+ * или вручную через data-theme="dark" на html
+ *
+ * В этом файле только:
+ * - CSS переменные
+ * - Системные стили (header, footer, sidebar)
+ * - UI компоненты (buttons, slider-arrows)
+ *
+ * Стили блоков (parts/) находятся в соответствующих style.css файлах блоков
+ */
+
+/* ==========================================================================
+   CSS ПЕРЕМЕННЫЕ
+   ========================================================================== */
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) {
+        --primary-blue: #3B82F6;
+        --primary-blue-hover: #60A5FA;
+        --accent-red: #EF4444;
+        --text-main: #F9FAFB;
+        --text-muted: #D1D5DB;
+        --bg-body: #111827;
+        --bg-light: #1F2937;
+        --border-color: #374151;
+    }
+}
+
+[data-theme="dark"] {
+    --primary-blue: #3B82F6;
+    --primary-blue-hover: #60A5FA;
+    --accent-red: #EF4444;
+    --text-main: #F9FAFB;
+    --text-muted: #D1D5DB;
+    --bg-body: #111827;
+    --bg-light: #1F2937;
+    --border-color: #374151;
+}
+
+/* ==========================================================================
+   HEADER & TOP BAR
+   ========================================================================== */
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) .header,
+    html:not([data-theme="light"]) .top-bar {
+        background: var(--bg-light);
+    }
+}
+
+[data-theme="dark"] .header,
+[data-theme="dark"] .top-bar {
+    background: var(--bg-light);
+}
+
+/* ==========================================================================
+   SEARCH
+   ========================================================================== */
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) .search__form {
+        background-color: var(--bg-body);
+        border-color: var(--border-color);
+    }
+    html:not([data-theme="light"]) .search__form:focus-within {
+        background-color: var(--bg-light);
+    }
+    html:not([data-theme="light"]) .search__input {
+        color: var(--text-main);
+    }
+    html:not([data-theme="light"]) .search__input::placeholder {
+        color: var(--text-muted);
+    }
+}
+
+[data-theme="dark"] .search__form {
+    background-color: var(--bg-body);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .search__form:focus-within {
+    background-color: var(--bg-light);
+}
+
+[data-theme="dark"] .search__input {
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .search__input::placeholder {
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   SIDEBAR
+   ========================================================================== */
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) .sidebar {
+        background: var(--bg-light);
+    }
+    html:not([data-theme="light"]) .price-filter__input {
+        background: var(--bg-body);
+        border-color: var(--border-color);
+        color: var(--text-main);
+    }
+    html:not([data-theme="light"]) .checkbox {
+        background: var(--bg-body);
+        border-color: var(--border-color);
+    }
+}
+
+[data-theme="dark"] .sidebar {
+    background: var(--bg-light);
+}
+
+[data-theme="dark"] .price-filter__input {
+    background: var(--bg-body);
+    border-color: var(--border-color);
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .checkbox {
+    background: var(--bg-body);
+    border-color: var(--border-color);
+}
+
+/* ==========================================================================
+   TOOLBAR (categories nav, filter tags, sort dropdown)
+   ========================================================================== */
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) .categories-nav__btn {
+        background: var(--bg-light);
+        color: var(--text-main);
+    }
+    html:not([data-theme="light"]) .categories-nav__btn:hover {
+        background: var(--border-color);
+    }
+    html:not([data-theme="light"]) .filter-tags__item {
+        background-color: var(--bg-light);
+        color: var(--text-main);
+    }
+    html:not([data-theme="light"]) .sort-dropdown__list {
+        background: var(--bg-light);
+        border-color: var(--border-color);
+    }
+    html:not([data-theme="light"]) .sort-dropdown__item:hover {
+        background: var(--border-color);
+    }
+}
+
+[data-theme="dark"] .categories-nav__btn {
+    background: var(--bg-light);
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .categories-nav__btn:hover {
+    background: var(--border-color);
+}
+
+[data-theme="dark"] .filter-tags__item {
+    background-color: var(--bg-light);
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .sort-dropdown__list {
+    background: var(--bg-light);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .sort-dropdown__item:hover {
+    background: var(--border-color);
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) .footer {
+        background-color: var(--bg-light);
+        border-top-color: var(--border-color);
+    }
+    html:not([data-theme="light"]) .footer__column {
+        border-bottom-color: var(--border-color);
+    }
+    html:not([data-theme="light"]) .footer-links__link {
+        color: var(--text-muted);
+    }
+    html:not([data-theme="light"]) .footer-links__link:hover {
+        color: var(--text-main);
+    }
+    html:not([data-theme="light"]) .newsletter__input {
+        background: var(--bg-body);
+        border-color: var(--border-color);
+        color: var(--text-main);
+    }
+    html:not([data-theme="light"]) .newsletter__input::placeholder {
+        color: var(--text-muted);
+    }
+    html:not([data-theme="light"]) .newsletter__label {
+        color: var(--text-muted);
+    }
+}
+
+[data-theme="dark"] .footer {
+    background-color: var(--bg-light);
+    border-top-color: var(--border-color);
+}
+
+[data-theme="dark"] .footer__column {
+    border-bottom-color: var(--border-color);
+}
+
+[data-theme="dark"] .footer-links__link {
+    color: var(--text-muted);
+}
+
+[data-theme="dark"] .footer-links__link:hover {
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .newsletter__input {
+    background: var(--bg-body);
+    border-color: var(--border-color);
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .newsletter__input::placeholder {
+    color: var(--text-muted);
+}
+
+[data-theme="dark"] .newsletter__label {
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   MOBILE
+   ========================================================================== */
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) .mobile-filter-btn {
+        background: var(--bg-light);
+        border-color: var(--border-color);
+        color: var(--text-main);
+    }
+    html:not([data-theme="light"]) .sidebar__close-btn {
+        color: var(--text-main);
+        border-bottom-color: var(--border-color);
+    }
+}
+
+[data-theme="dark"] .mobile-filter-btn {
+    background: var(--bg-light);
+    border-color: var(--border-color);
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .sidebar__close-btn {
+    color: var(--text-main);
+    border-bottom-color: var(--border-color);
+}
+
+/* ==========================================================================
+   THEME TOGGLE BUTTON
+   ========================================================================== */
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) .theme-toggle {
+        background: var(--border-color);
+    }
+    html:not([data-theme="light"]) .theme-toggle:hover {
+        background: #4B5563;
+    }
+    html:not([data-theme="light"]) .theme-toggle__icon--light {
+        display: none;
+    }
+    html:not([data-theme="light"]) .theme-toggle__icon--dark {
+        display: block;
+    }
+}
+
+[data-theme="dark"] .theme-toggle {
+    background: var(--border-color);
+}
+
+[data-theme="dark"] .theme-toggle:hover {
+    background: #4B5563;
+}
+
+/* ==========================================================================
+   UI COMPONENTS: SLIDER ARROWS
+   ========================================================================== */
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) .slider-arrow {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.2);
+        color: var(--text-main);
+    }
+    html:not([data-theme="light"]) .slider-arrow:hover {
+        background: rgba(255, 255, 255, 0.2);
+        border-color: rgba(255, 255, 255, 0.3);
+    }
+}
+
+[data-theme="dark"] .slider-arrow {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .slider-arrow:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* ==========================================================================
+   UI COMPONENTS: BUTTONS
+   ========================================================================== */
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) .btn--secondary {
+        background-color: var(--bg-light);
+        border-color: var(--border-color);
+        color: var(--text-main);
+    }
+    html:not([data-theme="light"]) .btn--secondary:hover {
+        background-color: var(--border-color);
+    }
+}
+
+[data-theme="dark"] .btn--secondary {
+    background-color: var(--bg-light);
+    border-color: var(--border-color);
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .btn--secondary:hover {
+    background-color: var(--border-color);
+}
+
+/* ==========================================================================
+   HERO SLIDER DOTS
+   ========================================================================== */
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) .hero-slider__dot,
+    html:not([data-theme="light"]) .hero-slider .swiper-pagination-bullet.hero-slider__dot {
+        background: rgba(255, 255, 255, 0.3) !important;
+    }
+}
+
+[data-theme="dark"] .hero-slider__dot,
+[data-theme="dark"] .hero-slider .swiper-pagination-bullet.hero-slider__dot {
+    background: rgba(255, 255, 255, 0.3) !important;
+}
